@@ -31,7 +31,7 @@ export default function Sheet({ title, songs }) {
           {songs.map((s) => (
             <div className="song" key={s.id}>
               <div className="top"><span>{s.name}</span><span>{fmt(s.length_sec)}</span></div>
-              <div className="cues">{s.cues.map((c, i) => <span key={i}>{c.s} {c.n} <b>{span(c)}</b></span>)}</div>
+              <div className="cues">{s.cues.map((c, i) => <span key={i}>{c.s}<b>{span(c)}</b></span>)}</div>
             </div>
           ))}
         </div>

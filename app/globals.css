@@ -1,9 +1,11 @@
 * { box-sizing: border-box; }
-body { margin: 0; background: #eef0f6; color: #171a35; font: 16px/1.4 system-ui, sans-serif; }
+body { margin: 0; background: #d2e1d2; color: #181a33; font: 16px/1.4 system-ui, sans-serif; }
 main { display: flex; flex-wrap: wrap; gap: 24px; padding: 20px; justify-content: center; }
 main > div { flex: 1 1 360px; min-width: 0; max-width: 7.5in; }
 section { background: #fff; border-radius: 8px; padding: 14px; margin-bottom: 14px; }
 input, select, button { font: inherit; padding: 6px 9px; min-width: 0; }
+h1 {text-align: center; text-decoration: underline;}
+h2 {text-decoration: underline;}
 .t { width: 90px; }
 .row, li { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 ul { padding: 0; }

@@ -19,7 +19,7 @@ export default function SongForm({ song, onSave, onCancel }) {
     if (start == null || (b.trim() && end == null)) return setMsg("Write times as minutes:seconds, like 1:05.");
     if (end != null && end <= start) return setMsg("The end time needs to be after the start.");
     if (total != null && (end ?? start) > total) return setMsg("That cue runs past the end of the song.");
-    setCues([...cues, { s, n, a: start, b: end }].sort((x, y) => x.a - y.a));
+    setCues([...cues, { s, a: start, b: end }].sort((x, y) => x.a - y.a));
     setA(""); setB(""); setMsg("");
   }
 

@@ -79,40 +79,44 @@ export default function Home() {
   );
 
   return (
-    <main>
-      <div className="noprint">
-        <h1>Spin playlist builder</h1>
-        <SongForm key={formKey} song={editing} onSave={save} onCancel={() => open(null)} />
-        <section>
-          <h2>Import a saved song</h2>
-          <input aria-label="Search songs" placeholder="Search saved songs" value={find} onChange={(e) => setFind(e.target.value)} />
-          <ul>{library.filter((s) => s.name.toLowerCase().includes(find.toLowerCase())).map((s) => (
-            <li key={s.id}>
-              <span>{s.name} ({fmt(s.length_sec)})</span>
-              <button disabled={ids.includes(s.id)} onClick={() => setIds([...ids, s.id])}>Import</button>
-              <button onClick={() => open(s)}>{s.owner === user.id ? "Edit" : "Copy"}</button>
-              {s.owner === user.id && <button onClick={() => remove(s)}>Delete</button>}
-            </li>
-          ))}</ul>
-          <p role="status">{msg}</p>
-        </section>
-      </div>
-      <div>
-        <section className="noprint">
-          <h2>Playlist</h2>
-          <input aria-label="Playlist name" placeholder="Playlist name" value={title} onChange={(e) => setTitle(e.target.value)} />
-          <ul>{songs.map((s, i) => (
-            <li key={s.id}>
-              <span>{i + 1}. {s.name}</span>
-              <button disabled={i === 0} onClick={() => shift(i, -1)}>Up</button>
-              <button disabled={i === songs.length - 1} onClick={() => shift(i, 1)}>Down</button>
-              <button onClick={() => setIds(ids.filter((x) => x !== s.id))}>Remove</button>
-            </li>
-          ))}</ul>
-          <button onClick={() => window.print()}>Print</button>
-        </section>
-        <Sheet title={title} songs={songs} />
-      </div>
-    </main>
+    <div>
+      <h1>Spin playlist builder</h1>
+      <main>
+        <div className="noprint">
+          
+          <SongForm key={formKey} song={editing} onSave={save} onCancel={() => open(null)} />
+          <section>
+            <h2>Import a saved song</h2>
+            <input aria-label="Search songs" placeholder="Search saved songs" value={find} onChange={(e) => setFind(e.target.value)} />
+            <ul>{library.filter((s) => s.name.toLowerCase().includes(find.toLowerCase())).map((s) => (
+              <li key={s.id}>
+                <span>{s.name} ({fmt(s.length_sec)})</span>
+                <button disabled={ids.includes(s.id)} onClick={() => setIds([...ids, s.id])}>Import</button>
+                <button onClick={() => open(s)}>{s.owner === user.id ? "Edit" : "Copy"}</button>
+                {s.owner === user.id && <button onClick={() => remove(s)}>Delete</button>}
+              </li>
+            ))}</ul>
+            <p role="status">{msg}</p>
+          </section>
+        </div>
+        <div>
+          <section className="noprint">
+            <h2>Playlist</h2>
+            <input aria-label="Playlist name" placeholder="Playlist name" value={title} onChange={(e) => setTitle(e.target.value)} />
+            <ul>{songs.map((s, i) => (
+              <li key={s.id}>
+                <span>{i + 1}. {s.name}</span>
+                <button disabled={i === 0} onClick={() => shift(i, -1)}>Up</button>
+                <button disabled={i === songs.length - 1} onClick={() => shift(i, 1)}>Down</button>
+                <button onClick={() => setIds(ids.filter((x) => x !== s.id))}>Remove</button>
+              </li>
+            ))}</ul>
+            <button onClick={() => window.print()}>Print</button>
+          </section>
+          <h2>Print Preview</h2>
+          <Sheet title={title} songs={songs} />
+        </div>
+      </main>
+    </div>
   );
 }
